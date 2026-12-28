@@ -68,6 +68,14 @@ func _build_world() -> void:
 	ground.mesh = ground_mesh
 	ground.material_override = _mat(Color(0.24, 0.34, 0.27))
 	add_child(ground)
+	var floor_body := StaticBody3D.new()
+	var floor_collision := CollisionShape3D.new()
+	var floor_shape := BoxShape3D.new()
+	floor_shape.size = Vector3(100, 0.2, 100)
+	floor_collision.shape = floor_shape
+	floor_collision.position.y = -0.1
+	floor_body.add_child(floor_collision)
+	add_child(floor_body)
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-48, -32, 0)
 	sun.light_energy = 1.25
