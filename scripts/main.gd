@@ -142,8 +142,9 @@ func _build_player() -> void:
 	player.add_child(head)
 	for side in [-1.0, 1.0]:
 		var ear := MeshInstance3D.new()
-		var ear_mesh := ConeMesh.new()
-		ear_mesh.radius = 0.19
+		var ear_mesh := CylinderMesh.new()
+		ear_mesh.top_radius = 0.0
+		ear_mesh.bottom_radius = 0.19
 		ear_mesh.height = 0.55
 		ear.mesh = ear_mesh
 		ear.position = Vector3(side * 0.29, 2.35, 0)
